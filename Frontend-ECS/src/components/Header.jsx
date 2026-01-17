@@ -13,7 +13,7 @@ export default function Header() {
             setIsActive(!isActive);
         };
     const [hoveredLink, setHoveredLink] = useState(null);
-    const { isLoggedIn } = useContext(AuthContext);
+    const { isLoggedIn,user } = useContext(AuthContext);
     console.log(isLoggedIn);
 
     const handleHover = (link) => {
@@ -23,7 +23,8 @@ export default function Header() {
     return (
         <>
         <header className="mobile:hidden mobile:absolute xl:block shadow sticky z-50 top-0">
-        <nav className='flex absolute w-full justify-between items-center p-2'>
+        <nav className="flex absolute w-full justify-between items-center p-2 bg-transparent">
+
                 <div>
                     
                 <div className='pl-3'>
@@ -53,11 +54,7 @@ export default function Header() {
                     </Link></div>
                 </div>
 
-                {/* <div className='pr-4'>
-                <Link to="/" className="flex items-center justify-center ">
-                        <FaUser size={38}/>
-            </Link> */}
-                {/* </div> */}
+                
         {isLoggedIn ? (<div className='pr-4'>
                         <Link to="/profile" className="flex items-center">
                             <FaUser size={38}/>
